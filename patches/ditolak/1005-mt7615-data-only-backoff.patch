@@ -1,0 +1,56 @@
+--- a/mt7615/mcu.c
++++ b/mt7615/mcu.c
+@@ -21,6 +21,12 @@
+ module_param(extra_5g_backoff_db, uint, 0644);
+ MODULE_PARM_DESC(extra_5g_backoff_db,
+                  "Additional 5 GHz SKU attenuation, capped at 12 dB (default 0)");
++
++/* Keep legacy OFDM/control-rate targets unchanged when enabled. */
++static bool data_only_5g_backoff;
++module_param(data_only_5g_backoff, bool, 0644);
++MODULE_PARM_DESC(data_only_5g_backoff,
++                 "Apply extra 5 GHz attenuation only to HT/VHT rate entries");
+ 
+ struct mt7615_patch_hdr {
+ 	char build_date[16];
+@@ -2019,6 +2025,11 @@
+ 	int n_chains = hweight8(mphy->antenna_mask);
+ 	int tx_power = hw->conf.power_level * 2;
+ 	int i;
++	unsigned int extra_backoff = min_t(unsigned int,
++					 READ_ONCE(extra_5g_backoff_db), 12);
++	bool extra_5g = is_mt7615(mphy->dev) &&
++		mphy->chandef.chan->band == NL80211_BAND_5GHZ;
++	bool data_only = READ_ONCE(data_only_5g_backoff);
+ 	static const u8 sku_mapping[] = {
+ #define SKU_FIELD(_type, _field) \
+ 		[MT_SKU_##_type] = offsetof(struct mt76_power_limits, _field)
+@@ -2076,10 +2087,8 @@
+ 
+ 	tx_power = mt76_get_sar_power(mphy, mphy->chandef.chan, tx_power);
+ 	tx_power -= mt76_tx_power_path_delta(n_chains);
+-	if (is_mt7615(mphy->dev) &&
+-	    mphy->chandef.chan->band == NL80211_BAND_5GHZ)
+-		tx_power -= 2 * min_t(unsigned int,
+-				     READ_ONCE(extra_5g_backoff_db), 12);
++	if (extra_5g && !data_only)
++		tx_power -= 2 * extra_backoff;
+ 	tx_power = mt76_get_rate_power_limits(mphy, mphy->chandef.chan,
+ 					      &limits, tx_power);
+ 	mphy->txpower_cur = tx_power;
+@@ -2089,8 +2098,13 @@
+ 		return;
+ 	}
+ 
+-	for (i = 0; i < MT_SKU_1SS_DELTA; i++)
+-		sku[i] = limits_array[sku_mapping[i]];
++	for (i = 0; i < MT_SKU_1SS_DELTA; i++) {
++		int power = limits_array[sku_mapping[i]];
++
++		if (extra_5g && data_only && i >= MT_SKU_HT20_0_8)
++			power = clamp_t(int, power - 2 * extra_backoff, -127, 127);
++		sku[i] = power;
++	}
+ 
+ 	for (i = 0; i < 4; i++) {
+ 		int delta = 0;

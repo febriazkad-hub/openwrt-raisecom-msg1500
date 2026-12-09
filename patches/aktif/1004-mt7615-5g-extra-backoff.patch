@@ -1,0 +1,26 @@
+--- a/mt7615/mcu.c
++++ b/mt7615/mcu.c
+@@ -15,6 +15,12 @@
+ module_param(prefer_offload_fw, bool, 0644);
+ MODULE_PARM_DESC(prefer_offload_fw,
+ 		 "Prefer client mode offload firmware (MT7663)");
++
++/* Local tuning: additional attenuation only; zero preserves the baseline. */
++static unsigned int extra_5g_backoff_db;
++module_param(extra_5g_backoff_db, uint, 0644);
++MODULE_PARM_DESC(extra_5g_backoff_db,
++                 "Additional 5 GHz SKU attenuation, capped at 12 dB (default 0)");
+ 
+ struct mt7615_patch_hdr {
+ 	char build_date[16];
+@@ -2070,6 +2076,10 @@
+ 
+ 	tx_power = mt76_get_sar_power(mphy, mphy->chandef.chan, tx_power);
+ 	tx_power -= mt76_tx_power_path_delta(n_chains);
++	if (is_mt7615(mphy->dev) &&
++	    mphy->chandef.chan->band == NL80211_BAND_5GHZ)
++		tx_power -= 2 * min_t(unsigned int,
++				     READ_ONCE(extra_5g_backoff_db), 12);
+ 	tx_power = mt76_get_rate_power_limits(mphy, mphy->chandef.chan,
+ 					      &limits, tx_power);
+ 	mphy->txpower_cur = tx_power;

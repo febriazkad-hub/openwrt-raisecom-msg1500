@@ -1,0 +1,353 @@
+[
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "candidate12",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 805306368,
+    "radioDeltaBytes": 849190554,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "candidate9",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 805306368,
+    "radioDeltaBytes": 847255528,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "check-fiveM",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 671088640,
+    "radioDeltaBytes": 706093002,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "control0",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 564904614,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "final-fiveM",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 2013265920,
+    "radioDeltaBytes": 2119156462,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "final-fiveM",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278506767,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "fiveM-upload-control0",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278487696,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "fiveM-upload-repeat12",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278470028,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "fiveM0",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282738473,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "fiveM12-first",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 564913915,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "fiveM12-repeat",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 565070431,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "fiveM6",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282569372,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "fiveM9",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 564904259,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "normal0",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 283154085,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "normal12",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 805306368,
+    "radioDeltaBytes": 849211126,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "normal6",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 565744064,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "normal9",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 805306368,
+    "radioDeltaBytes": 849892994,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "regression2g-extra0",
+    "radio": "phy0-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282521276,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "regression2g-extra12",
+    "radio": "phy0-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 565034828,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "wifi-backoff0",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 564949658,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "wifi-backoff12",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282658683,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "wifi-backoff2",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282876172,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "wifi-backoff4",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 283024246,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "wifi-backoff6",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282475759,
+    "verified": true
+  },
+  {
+    "stage": "sweep-rx-skip",
+    "phase": "wifi-backoff9",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282420382,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "legacy-low-A",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 565583163,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "legacy-low-A-repeat",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278627226,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "legacy-low-A",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278460422,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "legacy-normal-B",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 564994758,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "legacy-normal-B-repeat",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278515621,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "legacy-normal-B",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278456780,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-original-fiveM12",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 2013265920,
+    "radioDeltaBytes": 2118569348,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-original-fiveM12",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 402653184,
+    "radioDeltaBytes": 417627913,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-original-near12",
+    "radio": "phy1-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 536870912,
+    "radioDeltaBytes": 565040228,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-original-near12",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 402653184,
+    "radioDeltaBytes": 417688240,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-original-regression2g",
+    "radio": "phy0-ap0",
+    "direction": "download-tx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 282531023,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-skip-near0",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 268435456,
+    "radioDeltaBytes": 278429077,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-skip-near12-repeat",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 402653184,
+    "radioDeltaBytes": 417795018,
+    "verified": true
+  },
+  {
+    "stage": "audit-upload-dan-final",
+    "phase": "rx-skip-near12",
+    "radio": "phy1-ap0",
+    "direction": "upload-rx",
+    "expectedPayloadBytes": 402653184,
+    "radioDeltaBytes": 417662436,
+    "verified": true
+  }
+]

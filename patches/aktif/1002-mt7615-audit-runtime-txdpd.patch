@@ -1,0 +1,32 @@
+--- a/mt7615/mcu.c
++++ b/mt7615/mcu.c
+@@ -2451,7 +2451,10 @@
+ 	int freq_idx;
+ 	u8 *eep = dev->mt76.eeprom.data;
+ 
+-	if (!(eep[MT_EE_CALDATA_FLASH] & MT_EE_CALDATA_FLASH_TX_DPD))
++	bool runtime_cal = !(eep[MT_EE_CALDATA_FLASH] & MT_EE_CALDATA_FLASH_TX_DPD);
++
++	/* Audit experiment: request supported firmware runtime TX DPD on 5 GHz. */
++	if (runtime_cal && !req.band)
+ 		return 0;
+ 
+ 	if (chandef->width == NL80211_CHAN_WIDTH_160) {
+@@ -2461,6 +2464,8 @@
+ 
+ again:
+ 	req.runtime_calibration = 1;
++	if (runtime_cal)
++		goto out;
+ 	freq_idx = mt7615_dpd_freq_idx(center_freq, chandef->width);
+ 	if (freq_idx < 0)
+ 		goto out;
+@@ -2474,6 +2479,8 @@
+ 	req.center_freq = cpu_to_le16(center_freq);
+ 	ret = mt76_mcu_send_msg(&dev->mt76, MCU_EXT_CMD(TXDPD_CAL),
+ 				&req, sizeof(req), true);
++	if (runtime_cal)
++		dev_info(dev->mt76.dev, "audit TXDPD runtime freq=%u ret=%d\n", center_freq, ret);
+ 
+ 	if ((chandef->width == NL80211_CHAN_WIDTH_80P80 ||
+ 	     chandef->width == NL80211_CHAN_WIDTH_160) && !req.is_freq2) {

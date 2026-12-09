@@ -1,0 +1,3 @@
+selected_fourstream_seconds=7.307474 aggregate_Mbps=146.94
+selected_fourstream_seconds=6.1398686 aggregate_Mbps=174.88
+selected_fourstream_seconds=6.0498356 aggregate_Mbps=177.48

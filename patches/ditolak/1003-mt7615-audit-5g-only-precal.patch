@@ -1,0 +1,12 @@
+--- a/mt7615/mcu.c
++++ b/mt7615/mcu.c
+@@ -2330,7 +2330,8 @@
+ 	int freq_idx;
+ 	u8 *eep = dev->mt76.eeprom.data;
+ 
+-	if (!(eep[MT_EE_CALDATA_FLASH] & MT_EE_CALDATA_FLASH_RX_CAL))
++	/* Preserve factory RX calibration on 2.4 GHz; skip flash RX precal on 5 GHz. */
++	if (req.band || !(eep[MT_EE_CALDATA_FLASH] & MT_EE_CALDATA_FLASH_RX_CAL))
+ 		return 0;
+ 
+ 	if (chandef->width == NL80211_CHAN_WIDTH_160) {

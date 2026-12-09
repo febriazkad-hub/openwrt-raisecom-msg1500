@@ -1,0 +1,37 @@
+From: OpenWrt mt76 Issue #804 (DragonBluep)
+Subject: [PATCH] mt7615: fix exPA TX target power value
+
+On devices with external 5 GHz PA (e.g. Raisecom MSG1500 X.00),
+MT_EE_EXT_PA_5G_TARGET_POWER (0xf3) is 0x00 in Factory EEPROM,
+clamping 5 GHz max power to 7 dBm and forcing the PA into nonlinear
+region (high TX retries). Use per-chain target power tables instead.
+
+--- a/mt7615/eeprom.c
++++ b/mt7615/eeprom.c
+@@ -204,15 +204,6 @@ int mt7615_eeprom_get_target_power_index
+ 	if (chain_idx > 3)
+ 		return -EINVAL;
+ 
+-	/* TSSI disabled */
+-	if (mt7615_ext_pa_enabled(dev, chan->band)) {
+-		if (chan->band == NL80211_BAND_2GHZ)
+-			return MT_EE_EXT_PA_2G_TARGET_POWER;
+-		else
+-			return MT_EE_EXT_PA_5G_TARGET_POWER;
+-	}
+-
+-	/* TSSI enabled */
+ 	if (chan->band == NL80211_BAND_2GHZ) {
+ 		index = MT_EE_TX0_2G_TARGET_POWER + chain_idx * 6;
+ 	} else {
+--- a/mt7615/init.c
++++ b/mt7615/init.c
+@@ -284,7 +284,7 @@ void mt7615_init_txpower(struct mt7615_d
+ 	    (MT_EE_RATE_POWER_EN | MT_EE_RATE_POWER_SIGN))
+ 		delta += rate_val & MT_EE_RATE_POWER_MASK;
+ 
+-	if (!is_mt7663(&dev->mt76) && mt7615_ext_pa_enabled(dev, band))
++	if (!is_mt7663(&dev->mt76) && !mt7615_ext_pa_enabled(dev, band))
+ 		target_chains = 1;
+ 	else
+ 		target_chains = n_chains;
